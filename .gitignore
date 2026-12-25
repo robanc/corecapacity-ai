@@ -33,3 +33,6 @@ mlflow.db
 *.tar.gz
 *.joblib
 *.pkl
+
+# Execution logs
+reports/logs/
