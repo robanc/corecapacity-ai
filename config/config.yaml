@@ -1,0 +1,33 @@
+project:
+  name: CoreCapacity AI
+  random_state: 42
+
+dataset:
+  name: CESNET-TimeSeries26
+  source_type: institutions
+  aggregation: 1_hour
+  raw_dir: data/raw
+  processed_dir: data/processed
+  num_institutions: 10
+  min_train_coverage: 0.95
+  target: throughput_gbps
+  timezone: UTC
+  sha256: 57430eb3ea714cbeceb9b4c026010aa158b79432b7e1af291fc1cf1eebd7d49e
+
+forecast:
+  horizon_hours: 24
+  lags: [24, 48, 72, 168, 336]
+  rolling_windows: [24, 48, 168]
+
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+capacity:
+  warning_threshold: 0.70
+  critical_threshold: 0.85
+
+training:
+  random_state: 42
+  n_jobs: 4
