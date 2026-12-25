@@ -1,0 +1,39 @@
+{
+  "selected_model": "xgboost_log_tuned",
+  "best_parameters": {
+    "n_estimators": 600,
+    "max_depth": 8,
+    "learning_rate": 0.03,
+    "min_child_weight": 5
+  },
+  "initial_metrics": {
+    "mae_mbps": 23.364789655869952,
+    "rmse_mbps": 45.21956284728019,
+    "wape_pct": 25.681065468982634,
+    "bias_pct": -9.59371066083638,
+    "high_traffic_wape_pct": 33.62808390166018,
+    "high_traffic_underprediction_pct": 97.44789451297319,
+    "high_traffic_bias_pct": -33.27927284262564
+  },
+  "selected_metrics": {
+    "mae_mbps": 23.003575573844245,
+    "rmse_mbps": 44.642869354248894,
+    "wape_pct": 25.28404231467873,
+    "bias_pct": -9.38214597054002,
+    "high_traffic_wape_pct": 32.914731523647255,
+    "high_traffic_underprediction_pct": 97.15014887282007,
+    "high_traffic_bias_pct": -32.40303181451507
+  },
+  "baseline_metrics": {
+    "mae_mbps": 30.548708681958853,
+    "rmse_mbps": 64.0073458448147,
+    "wape_pct": 33.57716458008716,
+    "bias_pct": 1.082662479834755,
+    "high_traffic_wape_pct": 30.270788736413607,
+    "high_traffic_underprediction_pct": 80.68906848149724,
+    "high_traffic_bias_pct": -23.878828266108865
+  },
+  "validation_rows": 35160,
+  "tuning_trials": 24,
+  "baseline_improvement_pct": 24.698697371030075
+}
