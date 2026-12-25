@@ -1,0 +1,35 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model artifacts
+models/*
+!models/.gitkeep
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Large files
+*.h5
+*.hdf5
+*.parquet
+*.tar.gz
+*.joblib
+*.pkl
