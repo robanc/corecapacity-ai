@@ -1,0 +1,17 @@
+{
+  "selected_model": "xgboost_log_tuned",
+  "selection_split": "validation",
+  "evaluation_split": "test",
+  "test_rows": 35760,
+  "observed_targets": 31431,
+  "common_evaluation_rows": 28963,
+  "missing_targets": 4329,
+  "test_start": "2026-02-01 12:00:00+00:00",
+  "test_end": "2026-06-30 11:00:00+00:00",
+  "daily_naive_wape_pct": 38.9281221544957,
+  "selected_model_wape_pct": 31.116121100800857,
+  "baseline_improvement_pct": 20.06775724421287,
+  "p90_test_coverage_pct": 86.49311190139143,
+  "p90_coverage_target_pct": 90.0,
+  "p90_coverage_gap_pp": -3.50688809860857
+}
