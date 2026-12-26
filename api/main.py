@@ -10,6 +10,7 @@ from api.schemas import (
 )
 
 from src.inference import ForecastEngine
+from src.historical_comparison import compare_history
 
 from predict import predict
 
@@ -139,6 +140,29 @@ def forecast(
 
     except ValueError as exc:
 
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc)
+        ) from exc
+
+
+@app.post("/historical-comparison")
+def historical_comparison(
+    payload: ForecastRequest,
+    request: Request
+):
+    engine = request.app.state.engine
+
+    try:
+        return compare_history(
+            engine=engine,
+            institution=payload.id_institution,
+            forecast_origin=payload.forecast_origin,
+            capacity_mbps=payload.capacity_mbps,
+            quantile=payload.planning_quantile
+        )
+
+    except ValueError as exc:
         raise HTTPException(
             status_code=400,
             detail=str(exc)
