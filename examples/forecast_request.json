@@ -1,0 +1,6 @@
+{
+  "id_institution": 2,
+  "forecast_origin": "2026-02-01T11:00:00Z",
+  "capacity_mbps": 250,
+  "planning_quantile": "p90"
+}
