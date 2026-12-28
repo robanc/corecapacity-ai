@@ -624,6 +624,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "seaborn" },
     { name = "streamlit" },
+    { name = "tables" },
     { name = "uvicorn", extra = ["standard"] },
     { name = "xgboost" },
 ]
@@ -654,6 +655,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.10.0" },
     { name = "seaborn", specifier = ">=0.13.2" },
     { name = "streamlit", specifier = ">=1.59.1" },
+    { name = "tables", specifier = "==3.11.1" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.58.0" },
     { name = "xgboost", specifier = ">=3.5.0" },
 ]
