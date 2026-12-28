@@ -11,15 +11,31 @@ Third-party datasets and their adapted forms are not relicensed under MIT.
 - Dataset: CESNET-TimeSeries26
 - Authors: Josef Koumar, Karel Hynek, Kamil Jeřábek, Pavel Šiška
 - Publication year: 2026
-- Version: v1
+- Version: Not specified in Zenodo metadata
 - DOI: 10.5281/zenodo.21945629
 - Source: https://zenodo.org/records/21945629
 - Documentation: https://cesnet.github.io/cesnet-tszoo/cesnet_timeseries26/
 - Network: CESNET3 research and education network
 
+### HDF5 Distribution
+
+- Distribution: CESNET-TimeSeries26 HDF5 files, part 4 of 4
+- DOI: 10.5281/zenodo.23283552
+- Source: https://zenodo.org/records/23283552
+- Publication date: October 10, 2026
+- License: CC BY 4.0
+- TS-Zoo version: 2.3.0
+- Raw file: CESNET-TimeSeries26-institutions-1_hour.h5
+- Raw file size: 531400262 bytes
+- SHA256: 57430eb3ea714cbeceb9b4c026010aa158b79432b7e1af291fc1cf1eebd7d49e
+
+Both Zenodo record licenses were verified through the official Zenodo API on December 28, 2026.
+
+The local HDF5 checksum matches the expected checksum published in the CESNET TS-Zoo library.
+
 ## 3. Dataset License
 
-The intended license for redistributed CESNET-derived data is Creative Commons Attribution 4.0 International (CC BY 4.0), subject to confirmation of the applicable source distribution terms before publication.
+The original CESNET-TimeSeries26 dataset and its HDF5 distribution are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). CoreCapacity AI redistributes its adapted historical traffic data under CC BY 4.0.
 
 License reference:
 

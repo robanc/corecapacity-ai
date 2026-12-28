@@ -76,7 +76,7 @@ The runtime artifacts are excluded from Git tracking.
 
 A versioned GitHub Release containing the runtime artifacts is planned to support quick-start deployment without retraining.
 
-Publication is subject to dataset license verification and artifact integrity validation.
+Both the original CESNET dataset and its HDF5 distribution have been verified as CC BY 4.0. The adapted historical traffic artifact retains CC BY 4.0 licensing. Publication remains subject to final archive integrity and deployment validation.
 
 ## 8. Full Reproduction
 
