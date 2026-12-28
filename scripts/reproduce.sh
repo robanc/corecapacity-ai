@@ -241,4 +241,3 @@ echo "Completed: $(date -u +%FT%TZ)"
 echo "Execution log: $LOG_FILE"
 echo
 echo "Next: docker compose up --build -d --wait"
-
