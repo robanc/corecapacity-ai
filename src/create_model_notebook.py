@@ -553,7 +553,210 @@ save_plot("test_data_availability.png")
 """)
 
 md("""
-## 11. Conclusions
+## 11. Feature importance analysis
+
+Feature importance is evaluated using the frozen,
+validation-selected XGBoost model.
+
+Two complementary methods are used:
+
+1. XGBoost grouped total split gain.
+2. Permutation importance measured by the increase
+   in validation WAPE.
+
+The analysis uses the same common validation subset
+as hyperparameter tuning. The held-out test set is
+not used, and the trained model is not modified.
+
+The analysis can be reproduced with:
+
+`uv run python src/feature_importance.py`
+""")
+
+code("""
+gain = pd.read_csv(
+    METRICS / "feature_importance_gain.csv"
+)
+
+transformed_gain = pd.read_csv(
+    METRICS / "feature_importance_gain_transformed.csv"
+)
+
+permutation = pd.read_csv(
+    METRICS / "feature_importance_permutation.csv"
+)
+
+with (
+    METRICS / "feature_importance_metadata.json"
+).open() as f:
+    importance_meta = json.load(f)
+
+display(pd.Series(importance_meta).to_frame("Value"))
+
+assert len(gain) == importance_meta["original_features"]
+assert len(permutation) == importance_meta["original_features"]
+
+assert len(transformed_gain) == (
+    importance_meta["transformed_features"]
+)
+
+assert importance_meta["evaluation_split"] == "validation"
+assert importance_meta["model_unchanged"]
+assert not importance_meta["test_data_used"]
+""")
+
+md("""
+### 11.1 XGBoost grouped total gain
+
+Total gain measures the accumulated improvement in
+the training objective attributable to splits using
+each feature.
+
+The ten one-hot encoded institution indicators are
+combined into the original institution feature.
+Total gain is additive across these encoded columns.
+
+The percentages represent shares of total split gain,
+not shares of forecast accuracy.
+""")
+
+code("""
+display(gain.head(15).round(4))
+
+from IPython.display import Image
+
+display(Image(
+    filename=str(
+        FIGURES / "feature_importance_gain.png"
+    )
+))
+""")
+
+md("""
+### 11.2 Permutation importance
+
+Each original input feature is independently shuffled
+across the common validation observations.
+
+Predictions are inverse-transformed into Mbps before
+calculating WAPE.
+
+Five repetitions are performed using random seed 42.
+A larger positive increase in WAPE indicates greater
+reliance on that feature.
+
+Error bars represent the standard deviation across
+permutation repetitions, not confidence intervals.
+""")
+
+code("""
+display(permutation.head(15).round(4))
+
+display(Image(
+    filename=str(
+        FIGURES / "feature_importance_permutation.png"
+    )
+))
+""")
+
+md("""
+### 11.3 Comparison of importance methods
+""")
+
+code("""
+importance_comparison = gain[
+    ["feature", "rank", "total_gain_pct"]
+].merge(
+    permutation[[
+        "feature",
+        "rank",
+        "wape_increase_mean_pp",
+        "wape_increase_std_pp"
+    ]],
+    on="feature",
+    suffixes=("_gain", "_permutation"),
+    validate="one_to_one"
+)
+
+display(
+    importance_comparison.sort_values(
+        "rank_permutation"
+    ).head(15).round(4)
+)
+
+top_gain = gain.iloc[0]
+top_permutation = permutation.iloc[0]
+
+top_three_gain = gain.head(3)[
+    "total_gain_pct"
+].sum()
+
+relative_error_increase = (
+    top_permutation["wape_increase_mean_pp"]
+    / importance_meta["baseline_wape_pct"]
+    * 100
+)
+
+print(
+    f"Top gain feature: {top_gain['feature']} "
+    f"({top_gain['total_gain_pct']:.2f}%)"
+)
+
+print(
+    f"Top three gain share: {top_three_gain:.2f}%"
+)
+
+print(
+    f"Top permutation feature: "
+    f"{top_permutation['feature']}"
+)
+
+print(
+    f"WAPE increase: "
+    f"{top_permutation['wape_increase_mean_pp']:.2f} "
+    "percentage points"
+)
+
+print(
+    f"Relative WAPE increase: "
+    f"{relative_error_increase:.2f}%"
+)
+""")
+
+md("""
+### 11.4 Network engineering interpretation
+
+The current experiment identifies daily and weekly
+traffic lags as major contributors to XGBoost split
+gain.
+
+The recent 24-hour rolling traffic average is the
+leading feature under permutation importance.
+
+Together, these results indicate that the fitted
+model relies on both recurring seasonal patterns
+and recent network demand levels.
+
+Time-of-day, institution identity and recent traffic
+measurements provide additional predictive information.
+
+### 11.5 Limitations
+
+- Gain and permutation importance measure different
+  aspects of fitted model behavior.
+- Correlated features may share predictive information.
+- Global permutation can disrupt realistic temporal
+  and institution-specific feature relationships.
+- Small or negative permutation importance does not
+  establish that a feature should be removed.
+- Feature importance does not establish causality.
+
+The selected model is retained without retraining,
+feature removal or additional hyperparameter tuning.
+""")
+
+md("""
+## 12. Conclusions
 
 ### Key findings
 

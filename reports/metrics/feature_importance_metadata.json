@@ -1,0 +1,17 @@
+{
+  "model": "xgboost_log_tuned",
+  "model_sha256": "0226c1b050f3a1553eed260c0127c11e36435314446bc177c5d3031f1016b5ff",
+  "evaluation_split": "validation",
+  "validation_rows": 35160,
+  "baseline_wape_pct": 25.28404231467873,
+  "original_features": 36,
+  "transformed_features": 45,
+  "permutation_repeats": 5,
+  "random_state": 42,
+  "permutation_predictions": 180,
+  "top_gain_feature": "lag_24",
+  "top_permutation_feature": "rolling_mean_24",
+  "model_unchanged": true,
+  "test_data_used": false,
+  "elapsed_seconds": 28.835347519001516
+}
