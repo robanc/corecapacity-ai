@@ -1,0 +1,48 @@
+# Version control
+.git
+.github
+
+# Local Python environments
+.venv
+.venv*
+venv
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+
+# Training and development
+notebooks/
+tests/
+mlruns/
+mlartifacts/
+.ipynb_checkpoints
+**/.ipynb_checkpoints
+
+# Runtime artifacts will be mounted separately
+data/
+models/
+
+# Generated reports not needed in containers
+reports/logs/
+reports/figures/
+
+# Secrets and local configuration
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large files
+*.h5
+*.hdf5
+*.tar.gz
+*.zip

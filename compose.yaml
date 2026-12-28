@@ -1,0 +1,56 @@
+name: corecapacity-ai
+
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    image: corecapacity-api:1.0.0
+    container_name: corecapacity-api
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - ./models/tuned_best_model.joblib:/app/models/tuned_best_model.joblib:ro
+      - ./models/calibration.json:/app/models/calibration.json:ro
+      - ./data/processed/hourly_traffic.parquet:/app/data/processed/hourly_traffic.parquet:ro
+
+    environment:
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+
+    networks:
+      - corecapacity-network
+
+    restart: "no"
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+
+    image: corecapacity-dashboard:1.0.0
+    container_name: corecapacity-dashboard
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      CORECAPACITY_API_URL: http://api:8000
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    networks:
+      - corecapacity-network
+
+    restart: "no"
+
+networks:
+  corecapacity-network:
+    driver: bridge
