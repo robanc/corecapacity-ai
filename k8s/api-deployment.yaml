@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: corecapacity-api
+  namespace: corecapacity-ai
+  labels:
+    app: corecapacity-api
+    app.kubernetes.io/part-of: corecapacity-ai
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: corecapacity-api
+
+  template:
+    metadata:
+      labels:
+        app: corecapacity-api
+        app.kubernetes.io/part-of: corecapacity-ai
+
+    spec:
+      containers:
+        - name: api
+          image: corecapacity-api:1.0.0
+          imagePullPolicy: Never
+
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
+          env:
+            - name: OMP_NUM_THREADS
+              value: "2"
+            - name: OPENBLAS_NUM_THREADS
+              value: "2"
+            - name: MKL_NUM_THREADS
+              value: "2"
+
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          volumeMounts:
+            - name: model-artifacts
+              mountPath: /app/models
+              readOnly: true
+
+            - name: traffic-data
+              mountPath: /app/data/processed
+              readOnly: true
+
+      volumes:
+        - name: model-artifacts
+          hostPath:
+            path: /opt/corecapacity/models
+            type: Directory
+
+        - name: traffic-data
+          hostPath:
+            path: /opt/corecapacity/data/processed
+            type: Directory

@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: corecapacity-dashboard
+  namespace: corecapacity-ai
+  labels:
+    app: corecapacity-dashboard
+    app.kubernetes.io/part-of: corecapacity-ai
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: corecapacity-dashboard
+
+  template:
+    metadata:
+      labels:
+        app: corecapacity-dashboard
+        app.kubernetes.io/part-of: corecapacity-ai
+
+    spec:
+      containers:
+        - name: dashboard
+          image: corecapacity-dashboard:1.0.0
+          imagePullPolicy: Never
+
+          ports:
+            - name: http
+              containerPort: 8501
+              protocol: TCP
+
+          env:
+            - name: CORECAPACITY_API_URL
+              value: "http://corecapacity-api:8000"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+
+          startupProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3

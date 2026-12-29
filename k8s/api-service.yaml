@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: corecapacity-api
+  namespace: corecapacity-ai
+  labels:
+    app: corecapacity-api
+    app.kubernetes.io/part-of: corecapacity-ai
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: corecapacity-api
+
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP

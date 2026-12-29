@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: corecapacity-dashboard
+  namespace: corecapacity-ai
+  labels:
+    app: corecapacity-dashboard
+    app.kubernetes.io/part-of: corecapacity-ai
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: corecapacity-dashboard
+
+  ports:
+    - name: http
+      port: 8501
+      targetPort: http
+      protocol: TCP

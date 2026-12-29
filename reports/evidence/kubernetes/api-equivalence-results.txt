@@ -1,0 +1,14 @@
+
+Endpoint: forecast
+PASS: Original Docker == Reviewer Docker
+PASS: Original Docker == Kubernetes
+PASS: Reviewer Docker == Kubernetes
+PASS: All 24 hourly records returned
+
+Endpoint: historical_comparison
+PASS: Original Docker == Reviewer Docker
+PASS: Original Docker == Kubernetes
+PASS: Reviewer Docker == Kubernetes
+PASS: All 24 hourly records returned
+
+PASS: 8/8 equivalence checks

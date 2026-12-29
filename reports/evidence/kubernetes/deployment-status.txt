@@ -1,0 +1,11 @@
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                         SELECTOR
+deployment.apps/corecapacity-api         1/1     1            1           69m   api          corecapacity-api:1.0.0         app=corecapacity-api
+deployment.apps/corecapacity-dashboard   1/1     1            1           69m   dashboard    corecapacity-dashboard:1.0.0   app=corecapacity-dashboard
+
+NAME                                          READY   STATUS    RESTARTS   AGE   IP           NODE                         NOMINATED NODE   READINESS GATES
+pod/corecapacity-api-668645dddf-ccm7q         1/1     Running   0          69m   10.244.0.6   corecapacity-control-plane   <none>           <none>
+pod/corecapacity-dashboard-548cb8ddc7-jh5q4   1/1     Running   0          69m   10.244.0.5   corecapacity-control-plane   <none>           <none>
+
+NAME                             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/corecapacity-api         ClusterIP   10.96.179.212   <none>        8000/TCP   69m   app=corecapacity-api
+service/corecapacity-dashboard   ClusterIP   10.96.130.146   <none>        8501/TCP   69m   app=corecapacity-dashboard

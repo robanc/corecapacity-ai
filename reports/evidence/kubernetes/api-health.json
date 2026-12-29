@@ -1,0 +1,7 @@
+{
+    "status": "healthy",
+    "model_loaded": true,
+    "model": "xgboost_log_tuned",
+    "institutions": 10,
+    "forecast_horizon_hours": 24
+}
