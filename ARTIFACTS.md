@@ -74,9 +74,11 @@ Third-party software and dependencies retain their respective licenses.
 
 The runtime artifacts are excluded from Git tracking.
 
-A versioned GitHub Release containing the runtime artifacts is planned to support quick-start deployment without retraining.
+The verified runtime artifacts are available through the [CoreCapacity AI v1.0.0 GitHub Release](https://github.com/robanc/corecapacity-ai/releases/tag/v1.0.0), supporting quick-start deployment without model retraining.
 
-Both the original CESNET dataset and its HDF5 distribution have been verified as CC BY 4.0. The adapted historical traffic artifact retains CC BY 4.0 licensing. Publication remains subject to final archive integrity and deployment validation.
+The release archive has been integrity-verified and successfully used for fresh-clone Docker deployment and local Kubernetes deployment.
+
+Both the original CESNET dataset and its HDF5 distribution have been verified as CC BY 4.0. The adapted historical traffic artifact retains CC BY 4.0 licensing.
 
 ## 8. Full Reproduction
 
