@@ -894,7 +894,27 @@ An isolated clone was used to reproduce the experiment on December 28, 2026. Pen
 | Regression tests | 72/72 |
 | Notebook execution errors | 0 |
 
-The initial run reported approximately 333 seconds, but a timing anomaly makes this duration approximate. Notebook image embedding and elapsed-time measurement were corrected and independently verified. A complete rerun of the corrected workflow remains pending final validation.
+The initial December 28 run reported approximately 333 seconds, but a timing anomaly makes this duration approximate. Notebook image embedding and elapsed-time measurement were subsequently corrected.
+
+On December 30, 2026, the corrected reproduction pipeline was executed end-to-end in a fresh clone of the published repository at commit `fbb3747`.
+
+| Final reproduction verification | Result |
+|---|---|
+| Total elapsed time | 340 seconds (5 minutes 40 seconds) |
+| Pipeline stages | 19/19 completed |
+| Regression tests | 72/72 passed |
+| Required output artifacts | 11/11 verified |
+| Byte-identical model and data artifacts | 7/7 |
+| Notebook code cells | 31/31 executed |
+| Embedded notebook figures | 22/22 |
+| Notebook execution errors | 0 |
+| Negative stage elapsed times | 0 |
+| Exit code | 0 |
+
+The corrected workflow reproduced the original model selection, hyperparameters, evaluation metrics, and runtime artifact checksums. Both previously identified reproduction issues were resolved.
+
+Reproduction was performed locally on the same physical host in an isolated environment without paid cloud resources.
+
 
 The reproduced validation WAPE was 25.284%, held-out test WAPE was 31.116%, and relative test improvement over daily naive was 20.068%. Byte-identical artifacts were observed on the tested machine and software environment, not guaranteed across platforms.
 
@@ -1441,7 +1461,10 @@ The original Docker validation included 96 automated checks (72 regression tests
 
 The independent reproduction was performed in a separate clone on the same host. Seven generated model and data artifacts matched byte for byte, sixteen metric CSV comparisons passed within numerical tolerance after excluding timing fields, and all 22 analysis figures matched. The notebook display issue discovered during reproduction was corrected and both notebooks were subsequently executed with all expected embedded figures.
 
-The corrected complete reproduction pipeline still requires a fresh end-to-end rerun. The published runtime archive and its three installed runtime artifacts were independently checksum-verified in a fresh reviewer clone.
+The corrected complete reproduction pipeline passed a fresh end-to-end rerun on December 30, 2026, completing all 19 stages in 340 seconds. All 72 regression tests passed, all 31 notebook code cells executed without errors, all 22 expected notebook figures were embedded, and seven generated model and data artifacts matched the original project byte for byte.
+
+The published runtime archive and its three installed runtime artifacts were also independently checksum-verified in a fresh reviewer clone.
+
 
 ### 11.4 Supporting verification evidence
 
@@ -1574,7 +1597,8 @@ Capacity recommendations are decision-support estimates, not automated provision
 - The deployment is local, with no permanently hosted public service, production authentication, TLS termination or high-availability configuration.
 - Kubernetes validation used a single-node kind cluster and read-only local artifact mounts. It does not establish multi-node portability or production scalability.
 - Independent reproduction and fresh-clone deployment were conducted on the same host, not a separate physical machine.
-- The corrected full reproduction script and consolidated Kubernetes guide have not yet been independently rerun from beginning to end. Individual corrected notebook executions and recorded deployment steps were validated.
+- The corrected full reproduction script passed end-to-end validation in a fresh clone on the same physical host. Reproduction on a different physical machine or operating system has not been established.
+- The consolidated Kubernetes guide has not been independently rerun as a single procedure from beginning to end, although the individual deployment steps and resulting application behavior were validated.
 - Locked Python dependencies do not guarantee byte-identical results across platforms or future base-image changes.
 
 ### 13.4 Future improvements

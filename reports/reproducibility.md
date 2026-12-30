@@ -96,4 +96,80 @@ The experiment successfully reproduced the original data preparation, model trai
 
 All 16 numerical metrics comparisons passed, all seven compared artifacts were byte-identical, and all 72 regression tests passed.
 
-The notebook display and monotonic timing corrections were independently verified. The corrected full workflow should also be tested end-to-end before final submission.
+The notebook display and monotonic timing corrections were independently verified. A subsequent complete end-to-end reproduction of the corrected workflow passed on December 30, 2026.
+
+## 9. Final Corrected End-to-End Reproduction
+
+The corrected reproduction pipeline was executed on December 30, 2026, in a fresh clone of the published GitHub repository at commit `fbb3747`.
+
+The validation environment was isolated from the original project and previous reproduction environments, but used the same physical host.
+
+### Execution results
+
+| Verification | Result |
+|---|---|
+| Repository commit | `fbb3747` |
+| Execution date | December 30, 2026 |
+| Total elapsed time | 340 seconds (5 minutes 40 seconds) |
+| Pipeline stages completed | 19/19 |
+| Dependency compatibility | 185 packages checked |
+| Dataset SHA256 verification | PASS |
+| Regression tests | 72/72 passed |
+| Required output artifacts | 11/11 |
+| Byte-identical model and data artifacts | 7/7 |
+| Notebook code cells executed | 31/31 |
+| Embedded notebook figures | 22/22 |
+| Notebook execution errors | 0 |
+| Negative stage elapsed times | 0 |
+| Process exit code | 0 |
+
+### Reproduced model performance
+
+| Metric | Reproduced result |
+|---|---:|
+| Selected model | `xgboost_log_tuned` |
+| Validation WAPE | 25.284% |
+| Held-out test WAPE | 31.116% |
+| Relative test improvement over daily naive | 20.068% |
+| P90 test planning coverage | 86.493% |
+
+The selected model, hyperparameters, and reported evaluation metrics matched the original experiment.
+
+### Artifact reproducibility
+
+The following seven artifacts matched the original project byte for byte, as established by direct file comparison or SHA256 checksum equality:
+
+- `models/best_model.joblib`
+- `models/initial_best_model.joblib`
+- `models/tuned_best_model.joblib`
+- `models/calibration.json`
+- `data/processed/hourly_traffic.parquet`
+- `data/processed/forecast_features.parquet`
+- `data/processed/test_predictions.parquet`
+
+The three runtime artifacts also matched the published release checksums.
+
+### Notebook reproduction
+
+| Notebook | Executed code cells | Embedded figures | Errors |
+|---|---:|---:|---:|
+| `01_eda.ipynb` | 13/13 | 9 | 0 |
+| `02_model_training.ipynb` | 18/18 | 13 | 0 |
+| Total | 31/31 | 22 | 0 |
+
+The Matplotlib inline backend correction successfully preserved all expected notebook figures during automated execution.
+
+The monotonic timing correction produced nonnegative elapsed times for all 19 pipeline stages.
+
+### Remaining observations and limitations
+
+- The primary dataset download endpoint returned HTML instead of the requested dataset. Automatic fallback succeeded, and the downloaded dataset passed SHA256 verification.
+- Jupyter emitted a warning concerning unencrypted local TCP kernel communication. Both notebooks completed successfully.
+- Reproduction was performed in a fresh environment on the same physical host. Cross-platform and independent-machine reproducibility have not been established.
+- No paid cloud resources were required.
+
+### Final conclusion
+
+The corrected automated reproduction pipeline passed end-to-end validation. Both previously identified reproduction issues have been resolved and verified within the complete workflow.
+
+The original project artifacts remained unchanged.
